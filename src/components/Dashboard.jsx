@@ -20,7 +20,7 @@ const availableColors = [
     '#853FAD', '#E0A52B', '#47945A', '#A34C83',
 ]
 
-function Dashboard({ expenses = [] }) {
+function Dashboard({ expenses = [], onProfile, onSettings }) {
     const [categories, setCategories] = useState(initialCategories)
     const [selectedMonth, setSelectedMonth] = useState(
         months[new Date().getMonth()]
@@ -152,17 +152,30 @@ function Dashboard({ expenses = [] }) {
 
                     <div className="flex items-center gap-4 sm:gap-6">
 
-                        <button type="button" aria-label="Settings">
-                            <svg viewBox="0 0 24 24" className="h-8 w-8 sm:h-9 sm:w-9"
-                                fill="none" stroke="black" strokeWidth="1.8"
-                                strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 2.8 14 4l2.2-.3 1.1 2 2 1.1-.3 2.2 1.2 2-1.2 2 .3 2.2-2 1.1-1.1 2-2.2-.3-2 1.2-2-1.2-2.2.3-1.1-2-2-1.1.3-2.2-1.2-2 1.2-2-.3-2.2 2-1.1 1.1-2 2.2.3z" />
-                                <circle cx="12" cy="12" r="3.2" />
+                        {/* Original Settings button */}
+                        <button
+                            type="button"
+                            onClick={onSettings}
+                            aria-label="Settings"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                className="h-8 w-8 sm:h-9 sm:w-9"
+                                fill="none"
+                                stroke="black"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.09a2 2 0 0 1 1 1.73v.5a2 2 0 0 1-1 1.73l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.73v-.5a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                                <circle cx="12" cy="12" r="3" />
                             </svg>
                         </button>
 
                         <button
                             type="button"
+                            onClick={onProfile}
+                            aria-label="My Profile"
                             className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-black text-sm font-bold sm:h-12 sm:w-12"
                         >
                             GM
@@ -284,25 +297,21 @@ function Dashboard({ expenses = [] }) {
                     <button
                         type="button"
                         aria-label="Lending and Borrowing"
-                        className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-black sm:h-16 sm:w-16"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-black sm:h-16 sm:w-16"
                     >
-
                         <svg
-                            viewBox="0 0 32 32"
-                            className="h-8 w-8 sm:h-10 sm:w-10"
+                            viewBox="0 0 40 40"
+                            className="h-8 w-8 sm:h-9 sm:w-9"
                             fill="none"
                             stroke="black"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                            strokeWidth="2.2"
+                            strokeLinecap="square"
+                            strokeLinejoin="miter"
                         >
-                            <path d="M8 13V6H15" />
-                            <path d="M8 6L13 11" />
-                            <path d="M17 26H24V19" />
-                            <path d="M24 26L19 21" />
-                            <path d="M11 21L21 11" />
+                            <path d="M7 16 L15 8 M8 8 H15 V15" />
+                            <path d="M33 24 L25 32 M32 32 H25 V25" />
+                            <path d="M14 26 L26 14" />
                         </svg>
-
                     </button>
                 </footer>
 

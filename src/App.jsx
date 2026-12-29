@@ -4,6 +4,8 @@ import Cover from './components/Cover'
 import Login from './components/Login'
 import Signup from './components/Signup'
 import Dashboard from './components/Dashboard'
+import Profile from './components/Profile'
+import Settings from './components/Settings'
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState('cover')
@@ -23,9 +25,20 @@ function App() {
   if (currentScreen === 'signup') {
     return <Signup onLogin={() => setCurrentScreen('login')} />
   }
+  if (currentScreen === 'profile') {
+    return <Profile onBack={() => setCurrentScreen('dashboard')} />
+  }
 
   if (currentScreen === 'dashboard') {
-    return <Dashboard />
+    return (
+      <Dashboard
+        onProfile={() => setCurrentScreen('profile')}
+        onSettings={() => setCurrentScreen('settings')}
+      />
+    )
+  }
+  if (currentScreen === 'settings') {
+    return <Settings onBack={() => setCurrentScreen('dashboard')} />
   }
 
   return (
