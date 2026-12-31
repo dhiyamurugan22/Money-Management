@@ -6,6 +6,7 @@ import Signup from './components/Signup'
 import Dashboard from './components/Dashboard'
 import Profile from './components/Profile'
 import Settings from './components/Settings'
+import Currency from './components/Currency'
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState('cover')
@@ -38,7 +39,19 @@ function App() {
     )
   }
   if (currentScreen === 'settings') {
-    return <Settings onBack={() => setCurrentScreen('dashboard')} />
+    return (
+      <Settings
+        onBack={() => setCurrentScreen('dashboard')}
+        onCurrency={() => setCurrentScreen('currency')}
+      />
+    )
+  }
+  if (currentScreen === 'currency') {
+    return (
+      <Currency
+        onBack={() => setCurrentScreen('settings')}
+      />
+    )
   }
 
   return (
