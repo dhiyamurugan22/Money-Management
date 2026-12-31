@@ -3,7 +3,7 @@ function Settings({
     onBack,
     onCurrency,
     onNotifications,
-    onPrivacy,
+    onPrivacySecurity,
     onAbout,
 }) {
     const settingsItems = [
@@ -34,7 +34,7 @@ function Settings({
         {
             title: 'Privacy & Security',
             description: 'Password and account security',
-            onClick: onPrivacy,
+            onClick: onPrivacySecurity,
             icon: (
                 <svg viewBox="0 0 48 48" fill="black">
                     <path d="M24 2 45 10v14c0 12-9 19-21 22C12 43 3 36 3 24V10z" />
