@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react'
+
 import Cover from './components/Cover'
 import Login from './components/Login'
 import Signup from './components/Signup'
@@ -13,6 +14,7 @@ import About from './components/About'
 import Terms from './components/Terms'
 import PrivacyPolicy from './components/PrivacyPolicy'
 import RateApp from './components/RateApp'
+import PersonalInformation from './components/PersonalInformation'
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState('cover')
@@ -33,10 +35,6 @@ function App() {
     return <Signup onLogin={() => setCurrentScreen('login')} />
   }
 
-  if (currentScreen === 'profile') {
-    return <Profile onBack={() => setCurrentScreen('dashboard')} />
-  }
-
   if (currentScreen === 'dashboard') {
     return (
       <Dashboard
@@ -45,10 +43,20 @@ function App() {
       />
     )
   }
-  if (currentScreen === 'rate-app') {
+
+  if (currentScreen === 'profile') {
     return (
-      <RateApp
-        onBack={() => setCurrentScreen('about')}
+      <Profile
+        onBack={() => setCurrentScreen('dashboard')}
+        onPersonalInformation={() => setCurrentScreen('personal-information')}
+      />
+    )
+  }
+
+  if (currentScreen === 'personal-information') {
+    return (
+      <PersonalInformation
+        onBack={() => setCurrentScreen('profile')}
       />
     )
   }
@@ -94,6 +102,10 @@ function App() {
 
   if (currentScreen === 'privacy-policy') {
     return <PrivacyPolicy onBack={() => setCurrentScreen('about')} />
+  }
+
+  if (currentScreen === 'rate-app') {
+    return <RateApp onBack={() => setCurrentScreen('about')} />
   }
 
   return (

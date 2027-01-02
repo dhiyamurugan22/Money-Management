@@ -1,12 +1,14 @@
 
 function Profile({
     onBack,
+    onPersonalInformation,
     name = 'Dhiya Murugan',
     email = 'dhiyamurugan2008@gmail.com',
 }) {
     const menuItems = [
         {
             label: 'Personal Information',
+            action: onPersonalInformation,
             icon: (
                 <svg viewBox="0 0 48 48" fill="black">
                     <circle cx="24" cy="13" r="9" />
@@ -58,7 +60,6 @@ function Profile({
     return (
         <main className="h-dvh w-full overflow-hidden bg-[#E03C54] px-5 py-3 text-black sm:px-8 sm:py-5">
             <div className="mx-auto flex h-full w-full max-w-[900px] flex-col">
-
                 <header className="relative flex h-12 shrink-0 items-center justify-center">
                     <button
                         type="button"
@@ -104,6 +105,7 @@ function Profile({
                         <button
                             key={item.label}
                             type="button"
+                            onClick={item.action}
                             className="grid min-h-0 flex-1 grid-cols-[clamp(2.5rem,8vw,4rem)_minmax(0,1fr)_2rem] items-center gap-3 border-b-[3px] border-black px-2 text-left sm:gap-5"
                         >
                             <span className="flex h-full items-center justify-center">
@@ -130,7 +132,6 @@ function Profile({
                         </button>
                     ))}
                 </section>
-
             </div>
         </main>
     )
